@@ -6,6 +6,7 @@ import org.lab3pnc.el_nuevo_censo_de_hyrule.domain.dto.request.CreateSpecimenReq
 import org.lab3pnc.el_nuevo_censo_de_hyrule.domain.dto.request.UpdateSpecimenRequest;
 import org.lab3pnc.el_nuevo_censo_de_hyrule.domain.dto.response.SpecimenResponse;
 import org.lab3pnc.el_nuevo_censo_de_hyrule.domain.entities.Specimen;
+import org.lab3pnc.el_nuevo_censo_de_hyrule.repository.SpecimenRepository;
 import org.lab3pnc.el_nuevo_censo_de_hyrule.services.SpecimenService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

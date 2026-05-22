@@ -25,7 +25,7 @@ public class SpecimenServiceImpl implements SpecimenService {
     @Transactional
     public SpecimenResponse createSpecimen(CreateSpecimenRequest request) {
         return specimenMapper.toDto(
-                specimenRepository.save(specimenMapper.toEntity(request))
+                specimenRepository.save(specimenMapper.toEntityCreate(request))
         );
     }
 

@@ -9,6 +9,8 @@ import org.lab3pnc.el_nuevo_censo_de_hyrule.domain.entities.Specimen;
 import org.lab3pnc.el_nuevo_censo_de_hyrule.exceptions.ResourceNotFoundException;
 import org.lab3pnc.el_nuevo_censo_de_hyrule.repository.SpecimenRepository;
 import org.lab3pnc.el_nuevo_censo_de_hyrule.services.SpecimenService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -31,14 +33,12 @@ public class SpecimenServiceImpl implements SpecimenService {
     }
 
     @Override
-    public List<SpecimenResponse> getAllSpecimens() {
-        List<Specimen> specimens = specimenRepository.findAll();
-        if (specimens.isEmpty())
+    public Page<SpecimenResponse> getAllSpecimens(Pageable pageable) {
+        Page<Specimen> page = specimenRepository.findAll(pageable);
+        if (page.isEmpty()) {
             throw new ResourceNotFoundException("No specimens are registered in Hyrule");
-
-        return specimens.stream()
-                .map(specimenMapper::toDto)
-                .collect(Collectors.toList());
+        }
+        return page.map(specimenMapper::toDto);
     }
 
     @Override
